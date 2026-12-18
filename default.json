@@ -40,14 +40,27 @@
       "groupSlug": "minor-patch"
     },
     {
-      "description": "Base images: one PR per image so a deploy can be checked on its own",
+      "description": "Merge minor and patch updates on their own once CI passes and the release is 3 days old. Majors and 0.x versions still need a review.",
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "matchCurrentVersion": "!/^0/",
+      "automerge": true,
+      "automergeType": "pr",
+      "platformAutomerge": false,
+      "minimumReleaseAge": "3 days"
+    },
+    {
+      "description": "Base images: one PR per image so a deploy can be checked on its own. New image versions are never merged on their own: a merge redeploys the app.",
       "matchDatasources": [
         "docker"
       ],
       "groupName": null,
       "addLabels": [
         "base-image"
-      ]
+      ],
+      "automerge": false
     },
     {
       "description": "Same tag, rebuilt image (OS security patches): pin the digest and merge it automatically, no review needed. The merge redeploys the app in Coolify.",
